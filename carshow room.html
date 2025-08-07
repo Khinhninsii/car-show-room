@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car show room</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+         * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #979dc1;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /*header*/
+        header {
+            background-color: #0f7575;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgb(0, 0, 0, 0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            align-items: center;
+        }
+         /* Header Styles */
+        header {
+            background-color: #0a0f1f;
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+         .logo img {
+             max-width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: auto;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color:#d4af37;
+        }
+
+        /* Hero Carousel */
+        .hero {
+            position: relative;
+            height: 80vh;
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+
+        .carousel {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 20%;
+            left: 10%;
+            color: white;
+            background-color: #0a0f1f;
+            padding: 30px;
+            max-width: 500px;
+            border-radius: 5px;
+        }
+
+        .slide-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .slide-content .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #f1c40f;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 10;
+            transition: background-color 0.3s;
+        }
+
+        .carousel-btn:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        #prevBtn {
+            left: 20px;
+            border-radius: 50%;
+        }
+
+        #nextBtn {
+            right: 20px;
+            border-radius: 50%;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .indicator.active {
+            background-color: white;
+        }
+
+         /* Featured Cars Section */
+        .featured-cars {
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--highlight-color);
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .car-card {
+            background-color: #0a0f1f;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .car-info p {
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--highlight-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #f1c40f;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--highlight-color);
+        }
+
+        /* Services Section */
+        .services {
+            background-color: #979dc1;
+            color: #0a0f1f;
+            padding: 50px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .service-card {
+            background-color: #0a0f1f;
+            padding: 30px;
+            border-radius: 8px;
+            color: #e6eff4;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--highlight-color);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+         /* About Section */
+        .about {
+            background-color: #0a0f1f;
+            color: white;
+            padding: 5rem 0;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: #979dc1;
+            padding: 5rem 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background-color: #0a0f1f;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-card p {
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1rem;
+        }
+        
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+        }
+        
+        .author-info p {
+            color: #777;
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+
+         /* Contact Section */
+        .contact {
+            padding: 5rem 0;
+            color: #0a0f1f;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-details div {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-details i {
+            margin-right: 1rem;
+            color:#0a0f1f;
+            font-size: 1.2rem;
+        }
+        
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #0a0f1f;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0f1f;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 1rem;
+            text-align: center;
+            line-height: 40px;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Copyright */
+        .copyright {
+            background-color: var(--secondary-color);
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 20px;
+            }
+
+            nav ul li {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+
+            .hero {
+                height: 70vh;
+            }
+
+            .slide-content {
+                bottom: 10%;
+                left: 5%;
+                padding: 20px;
+                max-width: 90%;
+            }
+
+            .slide-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .hero {
+                height: 60vh;
+            }
+
+            .car-card {
+                margin-bottom: 20px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+     <!--header-->
+    <header>
+        <div class="cointainer">
+            <nav>
+                <a href="#" class="logo">
+                    <img src="https://marketplace.canva.com/EAF3rzybKS0/1/0/1600w/canva-blue-gold-minimalist-car-showroom-logo-JUFe3XIBj0M.jpg" alt="logo">
+                </a>
+                 <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#featured-cars">New Cars</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                  
+                </ul>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Carousel -->
+        <section class="hero">
+            <div class="carousel">
+                <div class="carousel-slide">
+                    <img src="/Photo/luxury sports car 2025.webp" alt="best Luxury sports cars 2025">
+                    <div class="slide-content">
+                        <h1>Pinnacle of Performance & Luxury</h1>
+                        <p>Discover the ultimate driving experience with the world's finest luxury sports cars.</p>
+                        <a href="#" class="btn">Explore Collection</a>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="/Photo/Black luxury sedan 2025.jpg" alt="Black luxury sedan 2025">
+                    <div class="slide-content">
+                        <h1>Where Elegance Meets Power</h1>
+                        <p>Redefining sophistication with cutting-edge technology and timeless design.</p>
+                        <a href="#" class="btn">View EVs</a>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="/Photo/morden car services center.webp" alt="Modern car service center">
+                    <div class="slide-content">
+                        <h1>Modern Car Services Center-Excellence in Every Detail</h1>
+                        <p>Advanced care for your vehicle, from routine maintenance to premium detailing.</p>
+                        <a href="#" class="btn">Book Service</a>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn" id="prevBtn">&#10094;</button>
+            <button class="carousel-btn" id="nextBtn">&#10095;</button>
+            <div class="carousel-indicators">
+                <span class="indicator active"></span>
+                <span class="indicator"></span>
+                <span class="indicator"></span>
+            </div>
+        </section>
+
+         <!-- Featured Cars Section -->
+        <section class="featured-cars" id="featured-cars">
+            <div class="container">
+                <h2 class="section-title">Featured Vehicles</h2>
+                <div class="cars-grid">
+                    <div class="car-card">
+                        <img src="/Photo/midsize luxury sedan.webp" alt="midsize luxury sedan 2025">
+                        <div class="car-info">
+                            <h3>2025 Midsize Luxury Sedan</h3>
+                            <p>A perfect balance of comfort, style, and performance - built for the modern road.</p>
+                            <span class="price">$70,000</span>
+                            <a href="#" class="btn">View Details</a>
+                        </div>
+                    </div>
+                    <div class="car-card">
+                        <img src="/Photo/luxury sports car-jaguar.jpg" alt="Silver sports car-jaguar 2025">
+                        <div class="car-info">
+                            <h3>2025-The Silver Icon of Speed</h3>
+                            <p>Bold in design,fierce in performance-a sports car that commands attention on every road.</p>
+                            <span class="price">$79,900</span>
+                            <a href="#" class="btn">View Details</a>
+                        </div>
+                    </div>
+                    <div class="car-card">
+                        <img src="/Photo/black Panoramic sunroof.jpg" alt="White premium SUV with panoramic sunroof">
+                        <div class="car-info">
+                            <h3>2025 White Premium SUV</h3>
+                            <p>Spacious, elegant, and sunlit-enjoy every journey under a panoramic sky.</p>
+                            <span class="price">$89,600</span>
+                            <a href="#" class="btn">View Details</a>
+                        </div>
+                    </div>
+                    
+                </div>
+                <a href="#" class="btn" style="margin-top: 40px;">View All Inventory</a>
+            </div>
+        </section>
+
+        
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <div class="container">
+                <h2 class="section-title" style="color: white;">Our Premium Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🚗</div>
+                        <h3>Vehicle Customization</h3>
+                        <p>Personalize your vehicle with bespoke paint, interiors, and performance upgrades tailored to your specifications.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🔧</div>
+                        <h3>Expert Maintenance</h3>
+                        <p>Factory-trained technicians using genuine parts and cutting-edge diagnostic equipment.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">💳</div>
+                        <h3>Flexible Financing</h3>
+                        <p>Competitive rates and personalized payment plans to match your financial objectives.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🔄</div>
+                        <h3>Trade-In Evaluation</h3>
+                        <p>Get a fair market valuation for your current vehicle toward your next Elite Motors purchase.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About WARIDERE INC</h2>
+                    <p>Founded in 2005, WARIDERE INC has established itself as the premier destination for luxury automobile enthusiasts and collectors worldwide.</p>
+                    <p>Our showroom features hand-selected vehicles from the most prestigious manufacturers, each meticulously inspected and prepared to meet our exacting standards.</p>
+                    <p>With locations in major cities across three continents, we bring global access to automotive excellence with local expertise and personalized service.</p>
+                    <a href="#" class="btn">Our Story</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://files.idyllic.app/files/static/2533375?width=1080&optimizer=image" alt="Modern car showroom interior with luxury vehicles displayed under elegant lighting">
+                </div>
+            </div>
+        </div>
+    </section>
+
+         <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client Testimonials</h2>
+                <p>What our valued clients say about their WARDIERE INC experience</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>"The team at WARDIERE INC found me the exact Ferrari I'd been searching for years. Their authentication process gave me complete confidence in the purchase."</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://i.redd.it/um7bhr1iidd01.jpg" alt="Automotive Founder">
+                        </div>
+                        <div class="author-info">
+                            <h4>Henry Ford</h4>
+                            <p>CEO, Ford Motor Company</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p>"As a first-time luxury car buyer, WARDIERE INC guided me through every step. Their knowledge and patience made the process enjoyable rather than intimidating."</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/GiorgettoGiugiaro_%28cropped%29.jpg/640px-GiorgettoGiugiaro_%28cropped%29.jpg" alt="car designer">
+                        </div>
+                        <div class="author-info">
+                            <h4>Giorgetto Giugiaro</h4>
+                            <p>Automobile Designer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p>"The after-sale service is exceptional. Two years later, they still treat me like family and my Mercedes is maintained better than when it left the factory."</p>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVK2Y86wVdvTZhZQjrpQMc3kD0kuk85j72zw&s " alt="Racing Legend">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael Schumacher</h4>
+                            <p>Professional Formula One Racing Driver</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+      <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Visit our showroom or schedule a private viewing</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Our concierge team is available to assist you with any inquiries or to schedule an appointment at our flagship showroom.</p>
+                    
+                    <div class="contact-details">
+                        <div>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>123 Luxury Avenue, Beverly Hills, CA 90210</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-phone-alt"></i>
+                            <p>(310) 555-7878</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-envelope"></i>
+                            <p>info@wardiereinc.com</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-clock"></i>
+                            <p>Monday - Saturday: 9:00 AM - 7:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Subject">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>  
+
+        </main>
+
+       <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>WARIDERE INC</h3>
+                    <p>The definitive destination for luxury and performance automotive excellence since 2005.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#featured-cars">Inventory</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Vehicle Sourcing</a></li>
+                        <li><a href="#">Financing</a></li>
+                        <li><a href="#">Maintenance</a></li>
+                        <li><a href="#">Detailing</a></li>
+                        <li><a href="#">Transportation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive updates on new arrivals and exclusive events.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email">
+                        </div>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 WARDIERE INC. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carousel Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const carousel = document.querySelector('.carousel');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const indicators = document.querySelectorAll('.indicator');
+            
+            let currentIndex = 0;
+            const slideCount = slides.length;
+            
+            function updateCarousel() {
+                carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+                
+                // Update indicators
+                indicators.forEach((indicator, index) => {
+                    indicator.classList.toggle('active', index === currentIndex);
+                });
+            }
+            
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % slideCount;
+                updateCarousel();
+            }
+            
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+                updateCarousel();
+            }
+            
+            // Button events
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            
+            // Indicator events
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    currentIndex = index;
+                    updateCarousel();
+                });
+            });
+            
+            // Auto-advance
+            let slideInterval = setInterval(nextSlide, 5000);
+            
+            // Pause on hover
+            carousel.addEventListener('mouseenter', () => {
+                clearInterval(slideInterval);
+            });
+            
+            carousel.addEventListener('mouseleave', () => {
+                slideInterval = setInterval(nextSlide, 5000);
+            });
+            
+            // Touch events for mobile
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            carousel.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                clearInterval(slideInterval);
+            });
+            
+            carousel.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+                slideInterval = setInterval(nextSlide, 5000);
+            });
+            
+            function handleSwipe() {
+                const threshold = 50;
+                
+                if (touchEndX < touchStartX - threshold) {
+                    nextSlide();
+                }
+                
+                if (touchEndX > touchStartX + threshold) {
+                    prevSlide();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
